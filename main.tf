@@ -178,7 +178,7 @@ resource "aws_lb_listener_rule" "main" {
 
   condition {
     host_header {
-      values = ["local.host_header"] # if someone hits roboshop-dev.jkrdigital.store --> frontend 
+      values = [local.host_header] # if someone hits roboshop-dev.jkrdigital.store --> frontend 
     }
   }
 }
