@@ -110,7 +110,7 @@ resource "aws_lb_target_group" "main" {
 resource "aws_autoscaling_group" "main" {
   name                      = "${local.common_name}-${var.component}"
   max_size                  = 5 # Autoscaling can create max upto 5 instances
-  min_size                  = 1 # Autoscaling will always maintain min 1 instance
+  min_size                  = 2 # Autoscaling will always maintain min 1 instance
   health_check_grace_period = 120 # autoscaling will not do health check till 120sec
   health_check_type         = "ELB"
   desired_capacity          = 2 # at first while creating autoscaling creates 2 instances..if traffic is less in it maintain 1 instances
