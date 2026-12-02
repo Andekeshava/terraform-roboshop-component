@@ -63,7 +63,7 @@ resource "aws_launch_template" "main" {
   image_id = aws_ami_from_instance.main.id
   instance_initiated_shutdown_behavior = "terminate"
   instance_type = "t3.micro"
-  vpc_security_group_ids = ["local.sg_id"]
+  vpc_security_group_ids = [local.sg_id]
   update_default_version = true
   
   tag_specifications {
@@ -121,7 +121,7 @@ resource "aws_autoscaling_group" "main" {
   }
   
   vpc_zone_identifier       = local.private_subnet_ids
-  target_group_arns = [ aws_lb_target_group.main.arn ]
+  target_group_arns = [aws_lb_target_group.main.arn]
 
   instance_refresh {
     strategy = "Rolling"
